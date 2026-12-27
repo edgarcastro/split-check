@@ -1,10 +1,11 @@
 # functions/main.py
 import base64
 import os
-from firebase_functions import https_fn
-from firebase_admin import initialize_app
+
 import boto3
 from botocore.exceptions import ClientError
+from firebase_admin import initialize_app
+from firebase_functions import https_fn
 
 initialize_app()
 
@@ -214,7 +215,8 @@ def validate_file_data(file_data: str, content_type: str) -> tuple[bytes | None,
     try:
         # Decode base64 data
         file_bytes = base64.b64decode(file_data)
-    except Exception:
+    except (ValueError, TypeError):
+        # binascii.Error subclasses ValueError; TypeError covers non-string payloads
         return None, "Invalid base64 file data"
 
     # Check file size
@@ -296,7 +298,7 @@ def analyze_receipt(req: https_fn.CallableRequest) -> dict:
             message=f"Receipt processing failed: {aws_error_message}",
             details={"errorCode": app_error_code, "retryable": retryable},
         )
-    except Exception:
+    except Exception:  # noqa: BLE001 - last-resort handler: surface unexpected errors as INTERNAL
         raise https_fn.HttpsError(
             code=https_fn.FunctionsErrorCode.INTERNAL,
             message="Internal server error",
