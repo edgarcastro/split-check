@@ -40,7 +40,7 @@ A web app for splitting restaurant checks among multiple people. Add items, assi
 ### Prerequisites
 
 - [Bun](https://bun.sh/) (v1.0+)
-- [Node.js](https://nodejs.org/) (v18+)
+- [Node.js](https://nodejs.org/) (v26)
 - [Python 3.13](https://www.python.org/) (for Firebase Functions)
 
 ### Installation
