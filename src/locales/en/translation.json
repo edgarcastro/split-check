@@ -30,6 +30,7 @@
   "checkInput": {
     "title": "Add Your Check Items",
     "subtitle": "Start by adding items manually or upload a receipt image",
+    "subtitleManualOnly": "Start by adding the items on your check",
     "nextButton": "Next: Add People →",
     "addItemManually": "Add Item Manually",
     "itemName": "Item Name",
