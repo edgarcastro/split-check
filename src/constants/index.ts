@@ -1,5 +1,11 @@
 import {Person} from '../types';
 
+/**
+ * Receipt scanning (AWS Textract) is temporarily disabled while the service is
+ * reworked. To restore it, also flip RECEIPT_OCR_ENABLED in functions/main.py.
+ */
+export const RECEIPT_OCR_ENABLED: boolean = false;
+
 export const PERSON_COLORS = [
   '#ef4444', // red
   '#3b82f6', // blue

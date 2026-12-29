@@ -13,6 +13,11 @@ initialize_app()
 IS_EMULATOR = os.environ.get("FUNCTIONS_EMULATOR") == "true"
 
 
+# Kill switch: while False, analyze_receipt rejects every request before reaching
+# AWS Textract. To restore it, also flip RECEIPT_OCR_ENABLED in src/constants/index.ts.
+RECEIPT_OCR_ENABLED = False
+
+
 # Error codes that frontend can interpret
 class OCRErrorCode:
     BAD_DOCUMENT = "BAD_DOCUMENT"
@@ -246,6 +251,13 @@ def analyze_receipt(req: https_fn.CallableRequest) -> dict:
     - items: list of {name, price, quantity}
     - summary: {subtotal, tax, tip, total, service_charge}
     """
+    if not RECEIPT_OCR_ENABLED:
+        raise https_fn.HttpsError(
+            code=https_fn.FunctionsErrorCode.UNAVAILABLE,
+            message="Receipt scanning is temporarily disabled",
+            details={"errorCode": OCRErrorCode.SERVICE_ERROR, "retryable": False},
+        )
+
     try:
         data = req.data or {}
         file_data = data.get("fileData")

@@ -30,6 +30,7 @@
   "checkInput": {
     "title": "Agrega los Artículos de tu Cuenta",
     "subtitle": "Comienza agregando artículos manualmente o sube una imagen del recibo",
+    "subtitleManualOnly": "Comienza agregando los artículos de tu cuenta",
     "nextButton": "Siguiente: Agregar Personas →",
     "addItemManually": "Agregar Artículo Manualmente",
     "itemName": "Nombre del Artículo",

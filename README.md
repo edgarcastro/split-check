@@ -8,7 +8,7 @@ A web app for splitting restaurant checks among multiple people. Add items, assi
 
 ## Features
 
-- **Receipt OCR** — Upload a photo of your receipt to auto-extract items (powered by AWS Textract)
+- **Receipt OCR** — Upload a photo of your receipt to auto-extract items (powered by AWS Textract; temporarily disabled)
 - **Drag & Drop** — Assign items to people with an intuitive drag-and-drop interface
 - **Shared Items** — Split individual items across multiple people
 - **Smart Calculations** — Proportional tax, tip, and service charge distribution

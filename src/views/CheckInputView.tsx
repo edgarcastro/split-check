@@ -6,6 +6,7 @@ import {ImageUpload} from '../components/check-input/ImageUpload';
 import {CheckItemsList} from '../components/check-input/CheckItemsList';
 import {Button} from '@/components/ui/button';
 import {useCheckSplit} from '../context/CheckSplitContext';
+import {RECEIPT_OCR_ENABLED} from '../constants';
 import {motion} from 'motion/react';
 
 interface CheckInputViewProps {
@@ -42,14 +43,24 @@ export function CheckInputView({onNext}: CheckInputViewProps) {
               {t('checkInput.title')}
             </h2>
             <p className="text-gray-600 dark:text-gray-300">
-              {t('checkInput.subtitle')}
+              {t(
+                RECEIPT_OCR_ENABLED
+                  ? 'checkInput.subtitle'
+                  : 'checkInput.subtitleManualOnly',
+              )}
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <ImageUpload onProcessComplete={scrollToItems} />
-            <CheckInputForm />
-          </div>
+          {RECEIPT_OCR_ENABLED ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <ImageUpload onProcessComplete={scrollToItems} />
+              <CheckInputForm />
+            </div>
+          ) : (
+            <div className="max-w-xl mx-auto">
+              <CheckInputForm />
+            </div>
+          )}
 
           {hasItems && (
             <div ref={itemsListRef}>
