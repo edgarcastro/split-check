@@ -3,6 +3,7 @@ name: Validate Firebase Functions on PR
   pull_request:
     paths:
       - 'functions/**'
+      - 'firebase.json'
       - '.github/workflows/firebase-functions-merge.yml'
       - '.github/workflows/firebase-functions-pull-request.yml'
 jobs:

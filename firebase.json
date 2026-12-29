@@ -21,6 +21,7 @@
     }
   },
   "functions": {
-    "source": "functions"
+    "source": "functions",
+    "runtime": "python313"
   }
 }
