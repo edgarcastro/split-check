@@ -22,10 +22,11 @@ export interface Person {
 
 export interface OCRSummary {
   subtotal: number | null;
-  tax: number | null;
+  tax: number | null; // Only tax added on top; null if prices include it
   tip: number | null;
   total: number | null;
   serviceCharge: number | null;
+  reconciled: boolean; // False if the scanned amounts don't add up to the total
 }
 
 export interface CheckState {

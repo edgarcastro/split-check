@@ -44,6 +44,9 @@
     "uploadInstructions": "Our AI instantly reads your receipt and extracts all items, prices, tax, and tip automatically.",
     "clickToUpload": "Click to upload or drag and drop",
     "fileTypes": "PNG, JPG, or HEIC up to 10MB",
+    "privacyNotice": "Your photo is sent to OpenAI to read the receipt.",
+    "scanMismatch": "The scanned amounts don't add up to the receipt total ({{total}}). Check the items, tax and tip before splitting.",
+    "scanNoTotal": "We couldn't find the receipt total to verify the scan. Check the items before splitting.",
     "processingReceipt": "AI is analyzing your receipt...",
     "processing": "Processing...",
     "demoMode": "Demo mode - using simulated data",
@@ -129,7 +132,7 @@
     "tryAgain": "Try again",
     "ocr": {
       "BAD_DOCUMENT": "The image couldn't be read as a receipt. Please try a clearer photo.",
-      "UNSUPPORTED_FORMAT": "This file format is not supported. Please use JPEG, PNG, or PDF.",
+      "UNSUPPORTED_FORMAT": "This file format is not supported. Please use JPEG or PNG.",
       "DOCUMENT_TOO_LARGE": "The file is too large. Please use an image under 10MB.",
       "SERVICE_BUSY": "The service is temporarily busy. Please try again in a moment.",
       "RATE_LIMITED": "Too many requests. Please wait a moment and try again.",
@@ -142,7 +145,7 @@
     "authorName": "Edgar Castro Villa",
     "tagDeveloper": "Developer",
     "tagOpenSource": "Open Source",
-    "description": "A simple app to split restaurant checks among friends. Built with React, TypeScript, and Tailwind CSS. Backend powered by Google Cloud Functions, AWS Textract, and Python.",
+    "description": "A simple app to split restaurant checks among friends. Built with React, TypeScript, and Tailwind CSS. Backend powered by Google Cloud Functions, OpenAI, and Python.",
     "emailLabel": "Send email",
     "linkedinLabel": "LinkedIn profile",
     "githubLabel": "GitHub profile"

@@ -1,10 +1,14 @@
-import {MockOCRResult} from '../types';
+import {MockOCRResult, OCRSummary} from '../types';
 import {mockReceiptOCR} from './mockOCR';
+import {prepareReceiptImage} from './prepareReceiptImage';
 import {functions} from '../firebase';
 import {httpsCallable} from 'firebase/functions';
 import {FirebaseError} from 'firebase/app';
 
 const IS_DEMO = !!import.meta.env.VITE_DEMO;
+
+// Matches timeout_sec in functions/main.py (the SDK default is 70s)
+const REQUEST_TIMEOUT_MS = 120_000;
 
 // Error codes matching backend
 export const OCRErrorCode = {
@@ -71,13 +75,7 @@ export interface ReceiptOCRResult {
     price: number;
     quantity: number;
   }>;
-  summary?: {
-    subtotal: number | null;
-    tax: number | null;
-    tip: number | null;
-    total: number | null;
-    serviceCharge: number | null;
-  };
+  summary?: OCRSummary;
 }
 
 interface AnalyzeReceiptResponse {
@@ -92,13 +90,14 @@ interface AnalyzeReceiptResponse {
     tip: number | null;
     total: number | null;
     service_charge: number | null;
+    reconciled: boolean;
   };
 }
 
 /**
- * Convert a File to base64 string
+ * Convert a file to base64 string
  */
-function fileToBase64(file: File): Promise<string> {
+function fileToBase64(file: Blob): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => {
@@ -132,21 +131,34 @@ async function callOCRApi(imageFile: File): Promise<ReceiptOCRResult> {
   const analyzeReceipt = httpsCallable<
     {fileData: string; contentType: string},
     AnalyzeReceiptResponse
-  >(functions, 'analyze_receipt');
+  >(functions, 'analyze_receipt', {timeout: REQUEST_TIMEOUT_MS});
+
+  let image: Blob;
+  try {
+    image = await prepareReceiptImage(imageFile);
+  } catch {
+    // The browser can't decode it, e.g. HEIC outside Safari
+    const error: OCRError = {
+      code: OCRErrorCode.UNSUPPORTED_FORMAT,
+      message: 'Image could not be decoded',
+      retryable: false,
+    };
+    throw error;
+  }
 
   try {
-    const fileData = await fileToBase64(imageFile);
+    const fileData = await fileToBase64(image);
 
     const result = await analyzeReceipt({
       fileData,
-      contentType: imageFile.type,
+      contentType: image.type,
     });
 
     const data = result.data;
 
     return {
       items: data.items.map((item) => ({
-        name: item.name.replace(/\n/g, ' ').trim(),
+        name: item.name,
         price: item.price,
         quantity: item.quantity,
       })),
@@ -156,6 +168,7 @@ async function callOCRApi(imageFile: File): Promise<ReceiptOCRResult> {
         tip: data.summary.tip,
         total: data.summary.total,
         serviceCharge: data.summary.service_charge,
+        reconciled: data.summary.reconciled,
       },
     };
   } catch (error) {

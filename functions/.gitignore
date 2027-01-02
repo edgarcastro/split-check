@@ -9,6 +9,7 @@ __pycache__/
 
 # Environment variables (keep local)
 .env
+.secret.local
 
 # IDE
 .idea/

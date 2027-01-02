@@ -8,7 +8,7 @@ A web app for splitting restaurant checks among multiple people. Add items, assi
 
 ## Features
 
-- **Receipt OCR** — Upload a photo of your receipt to auto-extract items (powered by AWS Textract; temporarily disabled)
+- **Receipt OCR** — Upload a photo of your receipt to auto-extract items (powered by OpenAI vision models)
 - **Drag & Drop** — Assign items to people with an intuitive drag-and-drop interface
 - **Shared Items** — Split individual items across multiple people
 - **Smart Calculations** — Proportional tax, tip, and service charge distribution
@@ -31,7 +31,7 @@ A web app for splitting restaurant checks among multiple people. Add items, assi
 | Drag & Drop | @dnd-kit |
 | i18n | react-i18next |
 | Backend | Firebase Functions (Python) |
-| OCR | AWS Textract |
+| OCR | OpenAI API |
 | Hosting | Firebase Hosting |
 | Runtime | Bun |
 
@@ -96,6 +96,14 @@ cd functions
 python -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
+
+# Run the tests
+python -m unittest
+
+# Set the OpenAI key (required before the first deploy)
+firebase functions:secrets:set OPENAI_API_KEY
+
+# For the emulator, put OPENAI_API_KEY=... in functions/.secret.local
 
 # Run locally
 firebase emulators:start --only functions

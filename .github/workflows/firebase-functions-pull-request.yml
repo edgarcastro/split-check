@@ -25,3 +25,7 @@ jobs:
           pip install ruff
           cd functions
           ruff check .
+      - name: Run tests
+        run: |
+          cd functions
+          python -m unittest

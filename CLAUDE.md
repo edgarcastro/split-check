@@ -95,22 +95,24 @@ The `functions/` directory contains a Python Firebase Functions backend for rece
 
 **Receipt Analysis Callable** (`analyze_receipt`):
 
-- Uses AWS Textract AnalyzeExpense API for receipt OCR
+- Uses OpenAI vision models through the Responses API with structured outputs (`functions/receipt.py`)
+- `gpt-6-luna` reads every receipt; `gpt-6-sol` retries when the amounts don't add up to the printed total
 - Called via Firebase `httpsCallable` from frontend (not direct HTTP)
-- Accepts base64-encoded image file (JPEG, PNG, PDF up to 2MB) with contentType
-- Returns extracted line items (name, price, quantity) and summary fields (subtotal, tax, tip, total, service_charge)
+- Accepts base64-encoded image file (JPEG or PNG up to 2MB) with contentType; the frontend shrinks photos first (`src/utils/prepareReceiptImage.ts`)
+- Returns line items (name, price per unit, quantity) and summary fields (subtotal, tax, tip, total, service_charge, reconciled)
+- `summary.tax` is null when item prices already include the tax; `reconciled: false` makes the UI ask the user to review the scan
+- Kill switch: `RECEIPT_OCR_ENABLED` in both `functions/main.py` and `src/constants/index.ts`
+- Tests: `cd functions && python -m unittest`
 
 **Environment Variables** (configured as Firebase secrets):
 
-- `AWS_ACCESS_KEY_ID`: AWS credentials for Textract
-- `AWS_SECRET_ACCESS_KEY`: AWS credentials for Textract
-- `AWS_REGION`: AWS region (defaults to us-east-1)
+- `OPENAI_API_KEY`: OpenAI API key (for the emulator, set it in `functions/.secret.local`)
 
 **Dependencies** (in `functions/requirements.txt`):
 
 - `firebase_functions`: Firebase Functions Python SDK
 - `firebase_admin`: Firebase Admin SDK (>=6.0.0 for App Check support)
-- `boto3`: AWS SDK for Python (Textract integration)
+- `openai`: OpenAI SDK for Python
 
 **App Check Security:**
 
@@ -165,7 +167,7 @@ The `functions/` directory contains a Python Firebase Functions backend for rece
 
 - Python 3.13 backend in `functions/` directory
 - Uses virtual environment (`functions/venv/`)
-- AWS Textract for receipt OCR processing
+- OpenAI API for receipt OCR processing
 - Deployed as Firebase HTTPS callable functions
 
 **Firebase App Check:**

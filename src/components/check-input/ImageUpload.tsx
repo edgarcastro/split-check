@@ -4,6 +4,7 @@ import {useCheckSplit} from '../../context/CheckSplitContext';
 import {Card} from '../shared/Card';
 import {validateImageFile} from '../../utils/mockOCR';
 import {processReceiptImage, OCRError} from '../../utils/receiptOCR';
+import {roundToTwo} from '../../utils/formatters';
 import {motion} from 'motion/react';
 import {CameraIcon, ArrowPathIcon} from '@heroicons/react/24/outline';
 import {AdGate} from './AdGate';
@@ -70,13 +71,14 @@ export function ImageUpload({onProcessComplete}: ImageUploadProps) {
         // Pre-populate tax rate if tax amount was detected
         if (result.summary.tax !== null && subtotal > 0) {
           const taxRate = (result.summary.tax / subtotal) * 100;
-          setTaxRate(Math.round(taxRate * 2) / 2); // Round to nearest 0.5
+          setTaxRate(roundToTwo(taxRate));
         }
 
-        // Pre-populate tip rate if tip amount was detected
+        // Pre-populate tip rate if tip amount was detected. The split applies
+        // it to subtotal + tax, so it has to be derived from the same base.
         if (result.summary.tip !== null && subtotal > 0) {
-          const tipRate = (result.summary.tip / subtotal) * 100;
-          setTipRate(Math.round(tipRate)); // Round to nearest integer
+          const tipBase = subtotal + (result.summary.tax ?? 0);
+          setTipRate(roundToTwo((result.summary.tip / tipBase) * 100));
         }
 
         // Pre-populate service charge directly (it's already a fixed amount)
@@ -221,6 +223,12 @@ export function ImageUpload({onProcessComplete}: ImageUploadProps) {
           </div>
         )}
       </motion.div>
+
+      {!IS_DEMO && (
+        <p className="text-xs text-gray-500 mt-2 dark:text-gray-400">
+          {t('checkInput.privacyNotice')}
+        </p>
+      )}
 
       {error && (
         <div className="mt-2">
