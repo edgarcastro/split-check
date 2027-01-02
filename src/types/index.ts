@@ -22,10 +22,11 @@ export interface Person {
 
 export interface OCRSummary {
   subtotal: number | null;
-  tax: number | null;
+  tax: number | null; // Only tax added on top; null if prices include it
   tip: number | null;
   total: number | null;
   serviceCharge: number | null;
+  reconciled: boolean; // False if the scanned amounts don't add up to the total
 }
 
 export interface CheckState {
@@ -106,15 +107,18 @@ export interface CheckSplitContextType {
   resetCheck: () => void;
 }
 
-// Image upload types
-export interface MockOCRResult {
+// Receipt scanning types
+export interface ReceiptScan {
   items: Array<{
     name: string;
-    price: number;
+    price: number; // Per unit
     quantity: number;
   }>;
-  confidence: number;
+  summary?: OCRSummary;
 }
+
+// Given by who renders the app; the public site has none
+export type ScanReceipt = (image: Blob) => Promise<ReceiptScan>;
 
 // Workflow step enum
 export const WorkflowStep = {

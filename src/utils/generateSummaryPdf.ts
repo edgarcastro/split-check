@@ -1,5 +1,7 @@
 import jsPDF from 'jspdf';
+import i18n from '../i18n';
 import {SplitSummary, CheckState} from '../types';
+import {formatCurrencyLocale} from './formatters';
 
 interface GeneratePdfOptions {
   summary: SplitSummary;
@@ -17,7 +19,9 @@ export async function generateSummaryPdf({
   const margin = 20;
   let y = 20;
 
-  const formatCurrency = (amount: number) => `$${amount.toFixed(2)}`;
+  // Intl uses a no-break space, which jsPDF's built-in fonts may not measure well
+  const formatCurrency = (amount: number) =>
+    formatCurrencyLocale(amount, i18n.language).replace(/\s/g, ' ');
 
   // Title
   doc.setFontSize(20);

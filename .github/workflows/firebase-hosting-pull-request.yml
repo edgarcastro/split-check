@@ -7,6 +7,9 @@ name: Deploy to Firebase Hosting on PR
     paths:
       - 'src/**'
       - index.html
+      - embed.html
+      - vite.config.ts
+      - firebase.json
       - package.json
       - '.github/workflows/firebase-hosting-merge.yml'
       - '.github/workflows/firebase-hosting-pull-request.yml'
@@ -29,12 +32,6 @@ jobs:
         run: bun install
       - name: Build
         run: bun run build
-        env:
-          VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}
-          VITE_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.VITE_FIREBASE_MESSAGING_SENDER_ID }}
-          VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID }}
-          VITE_RECAPTCHA_SITE_KEY: ${{ secrets.VITE_RECAPTCHA_SITE_KEY }}
-          DEMO: true
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: '${{ secrets.GITHUB_TOKEN }}'

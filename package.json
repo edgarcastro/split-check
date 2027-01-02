@@ -5,7 +5,6 @@
   "type": "module",
   "scripts": {
     "dev": "VITE_DEMO=true bunx --bun vite",
-    "start": "concurrently 'bunx --bun vite' 'firebase emulators:start --only functions'",
     "build": "tsc -b && bunx --bun vite build",
     "lint": "eslint . && prettier --check .",
     "preview": "vite preview",
@@ -25,7 +24,6 @@
     "@tailwindcss/vite": "4.3.5",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
-    "firebase": "12.19.0",
     "i18next": "25.10.10",
     "i18next-browser-languagedetector": "8.3.2",
     "jspdf": "4.2.1",
@@ -44,7 +42,6 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^5.2.0",
     "autoprefixer": "10.7.1",
-    "concurrently": "9.2.5",
     "eslint": "^9.39.5",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.4.26",

@@ -1,4 +1,4 @@
-import {MockOCRResult} from '../types';
+import {ReceiptScan} from '../types';
 import i18n from '../i18n';
 
 // English mock items (USD pricing)
@@ -34,8 +34,7 @@ const mockItemsEs = [
  * Returns random items for demonstration purposes
  * Uses language detection to return appropriate mock items
  */
-export async function mockReceiptOCR(imageFile: File): Promise<MockOCRResult> {
-  console.log('imageFile', imageFile);
+export async function mockReceiptOCR(): Promise<ReceiptScan> {
   // Simulate network delay
   await new Promise((resolve) => setTimeout(resolve, 1500));
 
@@ -49,10 +48,7 @@ export async function mockReceiptOCR(imageFile: File): Promise<MockOCRResult> {
     .sort(() => Math.random() - 0.5)
     .slice(0, itemCount);
 
-  return {
-    items: selectedItems,
-    confidence: 0.85 + Math.random() * 0.1, // 85-95% confidence
-  };
+  return {items: selectedItems};
 }
 
 /**

@@ -6,14 +6,15 @@ import {ImageUpload} from '../components/check-input/ImageUpload';
 import {CheckItemsList} from '../components/check-input/CheckItemsList';
 import {Button} from '@/components/ui/button';
 import {useCheckSplit} from '../context/CheckSplitContext';
-import {RECEIPT_OCR_ENABLED} from '../constants';
+import {ScanReceipt} from '../types';
 import {motion} from 'motion/react';
 
 interface CheckInputViewProps {
   onNext: () => void;
+  scanReceipt: ScanReceipt | null;
 }
 
-export function CheckInputView({onNext}: CheckInputViewProps) {
+export function CheckInputView({onNext, scanReceipt}: CheckInputViewProps) {
   const {t} = useTranslation();
   const {state} = useCheckSplit();
   const hasItems = state.items.length > 0;
@@ -44,16 +45,19 @@ export function CheckInputView({onNext}: CheckInputViewProps) {
             </h2>
             <p className="text-gray-600 dark:text-gray-300">
               {t(
-                RECEIPT_OCR_ENABLED
+                scanReceipt
                   ? 'checkInput.subtitle'
                   : 'checkInput.subtitleManualOnly',
               )}
             </p>
           </div>
 
-          {RECEIPT_OCR_ENABLED ? (
+          {scanReceipt ? (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <ImageUpload onProcessComplete={scrollToItems} />
+              <ImageUpload
+                scanReceipt={scanReceipt}
+                onProcessComplete={scrollToItems}
+              />
               <CheckInputForm />
             </div>
           ) : (

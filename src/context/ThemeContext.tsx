@@ -12,8 +12,14 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 const STORAGE_KEY = 'split-check-theme';
 
-export function ThemeProvider({children}: {children: ReactNode}) {
+interface ThemeProviderProps {
+  children: ReactNode;
+  forcedTheme?: 'light' | 'dark'; // Ignores the stored and system preferences
+}
+
+export function ThemeProvider({children, forcedTheme}: ThemeProviderProps) {
   const [theme, setThemeState] = useState<Theme>(() => {
+    if (forcedTheme) return forcedTheme;
     if (typeof window !== 'undefined') {
       const stored = localStorage.getItem(STORAGE_KEY) as Theme | null;
       return stored || 'system';
