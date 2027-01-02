@@ -20,6 +20,8 @@ i18n
   .init({
     resources,
     fallbackLng: 'en',
+    // Resolves regional codes (es-CO) to 'es', which currency formatting expects
+    supportedLngs: ['en', 'es'],
     interpolation: {
       escapeValue: false,
     },
