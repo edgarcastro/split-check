@@ -15,13 +15,6 @@
     },
     "ui": {
       "enabled": true
-    },
-    "functions": {
-      "port": 5001
     }
-  },
-  "functions": {
-    "source": "functions",
-    "runtime": "python313"
   }
 }

@@ -1,11 +1,5 @@
 import {Person} from '../types';
 
-/**
- * Shows the receipt scanner. Keep it in sync with the RECEIPT_OCR_ENABLED kill
- * switch in functions/main.py.
- */
-export const RECEIPT_OCR_ENABLED: boolean = true;
-
 export const PERSON_COLORS = [
   '#ef4444', // red
   '#3b82f6', // blue

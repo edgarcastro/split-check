@@ -8,7 +8,7 @@ A web app for splitting restaurant checks among multiple people. Add items, assi
 
 ## Features
 
-- **Receipt OCR** — Upload a photo of your receipt to auto-extract items (powered by OpenAI vision models)
+- **Receipt scanning** — Upload a photo of your receipt to auto-extract items (OpenAI, only inside [Tique](#embedding))
 - **Drag & Drop** — Assign items to people with an intuitive drag-and-drop interface
 - **Shared Items** — Split individual items across multiple people
 - **Smart Calculations** — Proportional tax, tip, and service charge distribution
@@ -19,21 +19,19 @@ A web app for splitting restaurant checks among multiple people. Add items, assi
 
 ## Tech Stack
 
-| Category | Technology |
-|---|---|
-| Framework | React 19 |
-| Language | TypeScript 5.9 |
-| Build Tool | Rolldown-Vite |
-| Styling | Tailwind CSS v4 |
+| Category      | Technology           |
+| ------------- | -------------------- |
+| Framework     | React 19             |
+| Language      | TypeScript 5.9       |
+| Build Tool    | Rolldown-Vite        |
+| Styling       | Tailwind CSS v4      |
 | UI Components | shadcn/ui + Radix UI |
-| Icons | Heroicons |
-| Animations | Motion (React) |
-| Drag & Drop | @dnd-kit |
-| i18n | react-i18next |
-| Backend | Firebase Functions (Python) |
-| OCR | OpenAI API |
-| Hosting | Firebase Hosting |
-| Runtime | Bun |
+| Icons         | Heroicons            |
+| Animations    | Motion (React)       |
+| Drag & Drop   | @dnd-kit             |
+| i18n          | react-i18next        |
+| Hosting       | Firebase Hosting     |
+| Runtime       | Bun                  |
 
 ## Getting Started
 
@@ -41,7 +39,6 @@ A web app for splitting restaurant checks among multiple people. Add items, assi
 
 - [Bun](https://bun.sh/) (v1.0+)
 - [Node.js](https://nodejs.org/) (v26)
-- [Python 3.13](https://www.python.org/) (for Firebase Functions)
 
 ### Installation
 
@@ -54,63 +51,43 @@ cd split-check
 bun install
 ```
 
-### Environment Variables
-
-Create a `.env` file in the root directory:
-
-```env
-VITE_FIREBASE_API_KEY=your_firebase_api_key
-VITE_FIREBASE_APP_ID=your_firebase_app_id
-VITE_FIREBASE_MESSAGING_SENDER_ID=your_sender_id
-VITE_RECAPTCHA_SITE_KEY=your_recaptcha_site_key
-VITE_APPCHECK_DEBUG_TOKEN=your_debug_token
-```
-
 ### Run the App
 
 ```bash
-# Start development server (demo mode, no backend needed)
+# Start development server (scans are simulated)
 bun dev
-
-# Start with Firebase Functions emulator
-bun start
 ```
 
 Open [http://localhost:5173](http://localhost:5173) in your browser.
 
 ## Scripts
 
-| Command | Description |
-|---|---|
-| `bun dev` | Start dev server in demo mode |
-| `bun start` | Start dev server + Firebase Functions emulator |
-| `bun run build` | TypeScript check + production build |
-| `bun preview` | Preview production build locally |
-| `bun lint` | Run ESLint + Prettier checks |
-| `bun run format` | Auto-format code with Prettier |
+| Command          | Description                         |
+| ---------------- | ----------------------------------- |
+| `bun dev`        | Start dev server in demo mode       |
+| `bun run build`  | TypeScript check + production build |
+| `bun preview`    | Preview production build locally    |
+| `bun lint`       | Run ESLint + Prettier checks        |
+| `bun run format` | Auto-format code with Prettier      |
 
-## Firebase Functions Setup
+## Embedding
 
-```bash
-cd functions
-python -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
+The public site has no accounts, so it does not scan receipts: every scan costs money. `/embed.html` is the same app without header, footer and ads, to show in an iframe of Tique, which scans with its own API and the session of its user.
 
-# Run the tests
-python -m unittest
+`?lng=es` sets the language. The messages are:
 
-# Set the OpenAI key (required before the first deploy)
-firebase functions:secrets:set OPENAI_API_KEY
+| #   | From                         | Message                                               |
+| --- | ---------------------------- | ----------------------------------------------------- |
+| 1   | app → host (`window.parent`) | `{type: 'split-check:ready'}`                         |
+| 2   | host → app                   | `{type: 'split-check:connect'}` with a `MessagePort`  |
+| 3   | app → host (port)            | `{type: 'scan', id, image}`: a JPEG `Blob` up to 2 MB |
+| 4   | host → app (port)            | `{id, result}` or `{id, error}`                       |
 
-# For the emulator, put OPENAI_API_KEY=... in functions/.secret.local
+- `result` is a `ReceiptScan` (`src/types/index.ts`) and `error` one of `BAD_DOCUMENT`, `DAILY_LIMIT` or `SERVICE_ERROR`.
+- Without step 2, or from an origin that is not in `src/embed/host.ts`, the app works without the scanner.
+- The host must check `event.source` and `event.origin` in step 1, and must never send its token.
 
-# Run locally
-firebase emulators:start --only functions
-
-# Deploy
-firebase deploy --only functions
-```
+To try both apps locally, run `bunx --bun vite --port 5174` here and Tique with `VITE_SPLIT_CHECK_URL=http://localhost:5174`.
 
 ## License
 

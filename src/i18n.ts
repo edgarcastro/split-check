@@ -26,7 +26,8 @@ i18n
       escapeValue: false,
     },
     detection: {
-      order: ['localStorage', 'navigator'],
+      // ?lng=es lets the host of the embedded version choose
+      order: ['querystring', 'localStorage', 'navigator'],
       caches: ['localStorage'],
     },
   });

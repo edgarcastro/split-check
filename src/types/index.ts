@@ -107,15 +107,18 @@ export interface CheckSplitContextType {
   resetCheck: () => void;
 }
 
-// Image upload types
-export interface MockOCRResult {
+// Receipt scanning types
+export interface ReceiptScan {
   items: Array<{
     name: string;
-    price: number;
+    price: number; // Per unit
     quantity: number;
   }>;
-  confidence: number;
+  summary?: OCRSummary;
 }
+
+// Given by who renders the app; the public site has none
+export type ScanReceipt = (image: Blob) => Promise<ReceiptScan>;
 
 // Workflow step enum
 export const WorkflowStep = {

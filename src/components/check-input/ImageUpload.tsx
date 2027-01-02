@@ -1,6 +1,7 @@
 import {useState, useRef, DragEvent, ChangeEvent} from 'react';
 import {useTranslation} from 'react-i18next';
 import {useCheckSplit} from '../../context/CheckSplitContext';
+import {ScanReceipt} from '../../types';
 import {Card} from '../shared/Card';
 import {validateImageFile} from '../../utils/mockOCR';
 import {processReceiptImage, OCRError} from '../../utils/receiptOCR';
@@ -12,10 +13,14 @@ import {AdGate} from './AdGate';
 const IS_DEMO = !!import.meta.env.VITE_DEMO;
 
 interface ImageUploadProps {
+  scanReceipt: ScanReceipt;
   onProcessComplete?: () => void;
 }
 
-export function ImageUpload({onProcessComplete}: ImageUploadProps) {
+export function ImageUpload({
+  scanReceipt,
+  onProcessComplete,
+}: ImageUploadProps) {
   const {t} = useTranslation();
   const {addItem, setOcrSummary, setTaxRate, setTipRate, setServiceCharges} =
     useCheckSplit();
@@ -51,10 +56,9 @@ export function ImageUpload({onProcessComplete}: ImageUploadProps) {
     };
     reader.readAsDataURL(file);
 
-    // Process receipt image (uses API in prod, mock in dev)
     setIsProcessing(true);
     try {
-      const result = await processReceiptImage(file);
+      const result = await processReceiptImage(file, scanReceipt);
       result.items.forEach((item) => {
         addItem(item);
       });

@@ -19,7 +19,7 @@
     "toggleTheme": "Cambiar modo oscuro"
   },
   "confirmations": {
-    "startOver": "¿Estás seguro de que quieres empezar de nuevo? Esto borrará todos tus datos."
+    "startOver": "¿Borrar todo?"
   },
   "stepper": {
     "addItems": "Artículos",
@@ -133,19 +133,16 @@
     "ocr": {
       "BAD_DOCUMENT": "La imagen no pudo ser leída como un recibo. Por favor intenta con una foto más clara.",
       "UNSUPPORTED_FORMAT": "Este formato de archivo no es compatible. Por favor usa JPEG o PNG.",
-      "DOCUMENT_TOO_LARGE": "El archivo es demasiado grande. Por favor usa una imagen menor a 10MB.",
-      "SERVICE_BUSY": "El servicio está temporalmente ocupado. Por favor intenta de nuevo en un momento.",
-      "RATE_LIMITED": "Demasiadas solicitudes. Por favor espera un momento e intenta de nuevo.",
       "SERVICE_ERROR": "El servicio de escaneo no está disponible temporalmente. Por favor intenta de nuevo.",
-      "INTERNAL_ERROR": "Algo salió mal. Por favor intenta de nuevo o agrega los artículos manualmente.",
-      "UNKNOWN_ERROR": "Falló el procesamiento del recibo. Por favor intenta de nuevo o agrega los artículos manualmente."
+      "UNKNOWN_ERROR": "Falló el procesamiento del recibo. Por favor intenta de nuevo o agrega los artículos manualmente.",
+      "DAILY_LIMIT": "Llegaste al límite de escaneos de hoy. Inténtalo mañana o agrega los artículos manualmente."
     }
   },
   "footer": {
     "authorName": "Edgar Castro Villa",
     "tagDeveloper": "Desarrollador",
     "tagOpenSource": "Código Abierto",
-    "description": "Una app simple para dividir cuentas de restaurante entre amigos. Construida con React, TypeScript y Tailwind CSS. Backend con Google Cloud Functions, OpenAI y Python.",
+    "description": "Una app simple para dividir cuentas de restaurante entre amigos. Construida con React, TypeScript y Tailwind CSS.",
     "emailLabel": "Enviar correo",
     "linkedinLabel": "Perfil de LinkedIn",
     "githubLabel": "Perfil de GitHub"
